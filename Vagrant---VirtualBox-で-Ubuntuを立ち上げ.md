@@ -50,7 +50,7 @@ Vagrant.configure("2") do |config|
   config.vm.box = "ubuntu16"
 
   # ローカルへのポート3000アクセスをvmのポート3000に転送（Web開発で必要な場合）
-  config.vm.network "forwarded_port", guest: 3000, host: 3000
+  config.vm.network "forwarded_port", guest: 80, host: 8080
 
   # Windowsローカル環境から、192.168.33.10で接続
   config.vm.network "private_network", ip: "192.168.33.10"
