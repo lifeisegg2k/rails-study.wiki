@@ -10,7 +10,7 @@ $ sudo apt-get upgrade
 インストール済みのパッケージ更新をおこない、新しいバージョンにアップグレードする。
 「有効なパッケージ一覧」を元に実行されるので、 apt-get update と組み合わせてつかう必要がある。
 ```
-$ sudo apt-get update && apt-get upgrade
+$ sudo apt-get update && sudo apt-get upgrade
 $ sudo apt-get -y install git curl g++ make zlib1g-dev libssl-dev libreadline-dev libyaml-dev libxml2-dev libxslt-dev sqlite3 libsqlite3-dev nodejs
 ```
 
