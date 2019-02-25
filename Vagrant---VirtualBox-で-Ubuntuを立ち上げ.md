@@ -1,18 +1,19 @@
-# Vagrantのインストール
+## Vagrantのインストール
 [Vagrant by HashiCorp](https://www.vagrantup.com/)からインストーラーがダウンロードできます。
 自分のOSに合わせて選択してください。
 
-# VirtualBoxのインストール
+## VirtualBoxのインストール
 [Oracle VM VirtualBox](https://www.virtualbox.org/)からインストーラーがダウンロードできます。
 自分のOSに合わせて選択してください。
 
-# Ubuntu環境の初期化
+## Ubuntu環境の初期化
 WindowsはDOSプロンプトを起動し、MacはTerminaを起動してubuntu16というディレクトリを作ります。
 ```
 　C:\vagrant\ubuntu16  # Windows
   ~/vagrant/ubuntu16   # Mac/Linux
 ```
-# Vagrantで使用するOSをダウンロードと初期化
+
+## Vagrantで使用するOSをダウンロードと初期化
 「box」という形でOSが公開されているので以下のコマンドでダウンロードする。
 種類は[Vagrantbox.es](http://www.vagrantbox.es/)で確認できます。
 ```
@@ -34,7 +35,7 @@ C:\vagrant\ubuntu16> vagrant init ubuntu16
 ~/vagrant/ubuntu16$ vagrant init ubuntu16     
 ```
 
-# Vagrantの設定ファイルの変更
+## Vagrantの設定ファイルの変更
 Vagrantで使用するOSをダウンロードと初期化が終わると`Vagrantfile`が生成されてます。
 このファイルを修正します。
 ```
@@ -70,7 +71,7 @@ Vagrant.configure("2") do |config|
 end
 ```
 
-# 仮想サーバーの立ち上げ
+## 仮想サーバーの立ち上げ
 ここでサーバーが立ち上がります。
 ```
 C:\vagrant\ubuntu16> vagrant up  # Windows
@@ -87,36 +88,37 @@ default                   running (virtualbox)
 ```
 runningになっていたらOK！
 
-# 仮想サーバーにログインする
+## 仮想サーバーにログインする
 ```
 C:\vagrant\ubuntu16> vagrant ssh  # Windows
 ~/vagrant/ubuntu16$ vagrant ssh   # Max/Linux
 ```
 これで、あとは好き放題すればいいわけですね！！
 
-# 仮想サーバーからログアウトする
+## 仮想サーバーからログアウトする
 ```
 C:\vagrant\ubuntu16> exit  # Windows
 ~/vagrant/ubuntu16$ exit   # Max/Linux
 ```
 
-# 仮想サーバーの停止
+## 仮想サーバーの停止
 ```
 C:\vagrant\ubuntu16> vagrant halt  # Windows
 ~/vagrant/ubuntu16$ 
 ```
 
-# 仮想サーバーの削除
+## 仮想サーバーの削除
 構築したサーバーを削除するだけでBoxは削除されません。
 ```
 $ vagrant destroy
 ```
 
-# Boxの削除
+## Boxの削除
 ```
 vagrant box remove {box名}
 ```
 
+```
 C:\vagrant\ubuntu16> vagrant box remove ubuntu16  # Windows
 ~/vagrant/ubuntu16$ vagrant box remove ubuntu16   # Max/Linux
 ```
