@@ -97,8 +97,7 @@ C:\vagrant\ubuntu16> vagrant ssh  # Windows
 
 ## 仮想サーバーからログアウトする
 ```
-C:\vagrant\ubuntu16> exit  # Windows
-~/vagrant/ubuntu16$ exit   # Max/Linux
+vagrant@ubuntu-xenial:~$ exit
 ```
 
 ## 仮想サーバーの停止
