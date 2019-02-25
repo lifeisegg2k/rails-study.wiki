@@ -24,7 +24,7 @@ $ exec $SHELL
 
 ## ruby-build のインストール
 ```
-$ git clone https://github.com/sstephenson/ruby-build.git
+$ git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
 ```
 
 ## ruby のインストール
