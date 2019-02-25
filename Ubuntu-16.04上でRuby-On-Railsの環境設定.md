@@ -58,119 +58,73 @@ Successfully installed bundler-2.0.1
 ```
 
 ## Ruby on Railsのインストール
-Bundler でRailsを入れよう
-Gemfile
-適当にプロジェクト用ディレクトリを作ってRailsを入れていきます。
+```
+$ bundle exec rails new . -B --skip-turbolinks --skip-test
+       exist
+      create  README.md
+      create  Rakefile
+      create  .ruby-version
+      create  config.ru
+      create  .gitignore
+    conflict  Gemfile
+Overwrite /home/vagrant/rails-study/Gemfile? (enter "h" for help) [Ynaqdhm] y
+       force  Gemfile
+         run  git init from "."
+Initialized empty Git repository in /home/vagrant/rails-study/.git/
+...
+      remove  config/initializers/cors.rb
+      remove  config/initializers/new_framework_defaults_5_2.rb
+vagrant@ubuntu-xenial:~/rails-study$
+```
 
-console
-$> mkdir ~/rails-test
-$> cd ~/rails-test
-$> bundle init
-Writing new Gemfile to /home/user01/rails-test/Gemfile
-Gemfile とかいうのができました。中身はこんな感じ。(抜粋)
-
-Gemfile
-source "https://rubygems.org"
-プロジェクトで必要なライブラリがあれば、ここに追記していけばいいわけですね。
-
-今回は rails が必要なので、ここに追記します。
-
-Gemfile
-source "https://rubygems.org"
-gem 'rails', '~> 5.0'
-GemfileからRailsインストールの実行
-デフォルトの bundler install であれば、ユーザのディレクトリ
-（/home/user01/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/ など） にGemがインストールされますが、ここではプロジェクト依存のGemのインストール先をプロジェクト内のディレクトリ（ vendor/bundle ）にしたいと思います。
-
-下記のコマンドでインストール可能です。
-
-console
-$> bundle install --path vendor/bundle
-
-# bundler というコマンドもありますが、 bundle と同じようです。でもbundleコマンドのほうがメジャーのようです。
-なお、次回以降 --path オプションはつける必要はありません。 .bundle/config ファイルに記憶されます。
-
-.bundle/config
----
-BUNDLE_PATH: vendor/bundle
-BUNDLE_DISABLE_SHARED_GEMS: true
-Rails初期化
-いよいよrailsの初期化。初期化中、Gemfileがコンフリクトするので、サブディレクトリ rails-app にセットアップします。
-
-console
-$> bundle exec rails new --skip-bundle rails-app
-そのまま実行するとrailsのbundleインストールを望まない形で実施する（＝ vendor/bundle 以外にインストールすｙる）ので、 --skip-bundle をつけていますが、別につけなくても構いません。
-
-あらためてRailsの中身をインストールしてあげましょう。
-
-console
-$> cd rails-app
-$> bundle install --path vendor/bundle
-Rails起動
-では立ち上げてみましょう。
-
-console
-$> bundle exec rails server
-/home/user01/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/bundler-1.12.5/lib/bundler/runtime.rb:89:in `rescue in block (2 levels) in require': There was an error while trying to load the gem 'uglifier'. (Bundler::GemRequireError)
-Gem Load Error is: Could not find a JavaScript runtime. See https://github.com/rails/execjs for a list of available runtimes.
-Backtrace for gem load error is:
-/home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/execjs-2.7.0/lib/execjs/runtimes.rb:58:in `autodetect'
-/home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/execjs-2.7.0/lib/execjs.rb:5:in `<module:ExecJS>'
-/home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/execjs-2.7.0/lib/execjs.rb:4:in `<top (required)>'
-/home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/uglifier-3.0.0/lib/uglifier.rb:5:in `require'
-/home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/uglifier-3.0.0/lib/uglifier.rb:5:in `<top (required)>'
-/home/user01/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/bundler-1.12.5/lib/bundler/runtime.rb:86:in `require'
-/home/user01/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/bundler-1.12.5/lib/bundler/runtime.rb:86:in `block (2 levels) in require'
-/home/user01/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/bundler-1.12.5/lib/bundler/runtime.rb:81:in `each'
-/home/user01/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/bundler-1.12.5/lib/bundler/runtime.rb:81:in `block in require'
-/home/user01/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/bundler-1.12.5/lib/bundler/runtime.rb:70:in `each'
-/home/user01/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/bundler-1.12.5/lib/bundler/runtime.rb:70:in `require'
-/home/user01/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/bundler-1.12.5/lib/bundler.rb:102:in `require'
-/home/user01/rails-test/rails-app/config/application.rb:7:in `<top (required)>'
-/home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/railties-5.0.0/lib/rails/commands/commands_tasks.rb:88:in `require'
-/home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/railties-5.0.0/lib/rails/commands/commands_tasks.rb:88:in `block in server'
-/home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/railties-5.0.0/lib/rails/commands/commands_tasks.rb:85:in `tap'
-/home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/railties-5.0.0/lib/rails/commands/commands_tasks.rb:85:in `server'
-/home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/railties-5.0.0/lib/rails/commands/commands_tasks.rb:49:in `run_command!'
-/home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/railties-5.0.0/lib/rails/commands.rb:18:in `<top (required)>'
-bin/rails:4:in `require'
-bin/rails:4:in `<main>'
-Bundler Error Backtrace:
-        from /home/user01/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/bundler-1.12.5/lib/bundler/runtime.rb:85:in `block (2 levels) in require'
-        from /home/user01/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/bundler-1.12.5/lib/bundler/runtime.rb:81:in `each'
-        from /home/user01/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/bundler-1.12.5/lib/bundler/runtime.rb:81:in `block in require'
-        from /home/user01/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/bundler-1.12.5/lib/bundler/runtime.rb:70:in `each'
-        from /home/user01/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/bundler-1.12.5/lib/bundler/runtime.rb:70:in `require'
-        from /home/user01/.rbenv/versions/2.2.3/lib/ruby/gems/2.2.0/gems/bundler-1.12.5/lib/bundler.rb:102:in `require'
-        from /home/user01/rails-test/rails-app/config/application.rb:7:in `<top (required)>'
-        from /home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/railties-5.0.0/lib/rails/commands/commands_tasks.rb:88:in `require'
-        from /home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/railties-5.0.0/lib/rails/commands/commands_tasks.rb:88:in `block in server'
-        from /home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/railties-5.0.0/lib/rails/commands/commands_tasks.rb:85:in `tap'
-        from /home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/railties-5.0.0/lib/rails/commands/commands_tasks.rb:85:in `server'
-        from /home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/railties-5.0.0/lib/rails/commands/commands_tasks.rb:49:in `run_command!'
-        from /home/user01/rails-test/rails-app/vendor/bundle/ruby/2.2.0/gems/railties-5.0.0/lib/rails/commands.rb:18:in `<top (required)>'
-        from bin/rails:4:in `require'
-        from bin/rails:4:in `<main>'
-立ち上がらん！ http://qiita.com/pugiemonn/items/11a2bc8403e5947a8f13 によると、Gemfile内の therubyracer というやつを有効にしてから、
-
-Gemfile
-# コメントはずす
-gem 'therubyracer', platforms: :ruby
-bundle install するとうまくいくようです。
-
-console
-$> bundle install
-では再び起動！
-
-console
-$> bundle exec rails server                                                                                                                                                                          
+### rails 実行
+```
+# defaultで、
+$ rails server
 => Booting Puma
-=> Rails 5.0.0 application starting in development on http://localhost:3000
+=> Rails 5.2.2 application starting in development
 => Run `rails server -h` for more startup options
 Puma starting in single mode...
-* Version 3.6.0 (ruby 2.2.3-p173), codename: Sleepy Sunday Serenity
+* Version 3.12.0 (ruby 2.5.1-p57), codename: Llamas in Pajamas
 * Min threads: 5, max threads: 5
 * Environment: development
-* Listening on tcp://localhost:3000
+* Listening on tcp://0.0.0.0:3000
 Use Ctrl-C to stop
-http://localhost:3000 に起動しているはずです。
+^C- Gracefully stopping, waiting for requests to finish
+=== puma shutdown: 2019-02-25 13:49:55 +0000 ===
+- Goodbye!
+Exiting
+
+# vagrantの設定でポートを8080を設定したので
+$ rails server -b 0.0.0.0 -p 8080
+```
+ブラウザで確認しましょう
+[確認](http://192.168.33.10:8080/)
+SqliteのGemのVersionが合わなくエラー発生するので、Gemfileを修正しないと
+```diff
+- gem 'sqlite3'
++ gem 'sqlite3', '~> 1.3.6'
+```
+
+```
+# もう一度
+$ bundle install
+# rails server run
+$ rails server -b 0.0.0.0 -p 8080
+=> Booting Puma
+=> Rails 5.2.2 application starting in development
+=> Run `rails server -h` for more startup options
+Puma starting in single mode...
+* Version 3.12.0 (ruby 2.5.1-p57), codename: Llamas in Pajamas
+* Min threads: 5, max threads: 5
+* Environment: development
+* Listening on tcp://0.0.0.0:8080
+Use Ctrl-C to stop
+Started GET "/" for 192.168.33.1 at 2019-02-25 13:54:28 +0000
+Cannot render console from 192.168.33.1! Allowed networks: 127.0.0.1, ::1, 127.0.0.0/127.255.255.255
+Processing by Rails::WelcomeController#index as HTML
+```
+ブラウザで確認しましょう
+[確認](http://192.168.33.10:8080/)
+
+![rails server run](https://user-images.githubusercontent.com/18433640/53342927-7edc9e80-3952-11e9-95f6-7a87c692e847.png)
