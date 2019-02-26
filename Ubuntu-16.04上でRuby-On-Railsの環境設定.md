@@ -4,18 +4,18 @@ $ sudo apt-get update
 ```
 インストール可能なパッケージの「一覧」を更新する。
 実際のパッケージのインストール、アップグレードなどはおこなわない。
-```
+```console
 $ sudo apt-get upgrade
 ```
 インストール済みのパッケージ更新をおこない、新しいバージョンにアップグレードする。
 「有効なパッケージ一覧」を元に実行されるので、 apt-get update と組み合わせてつかう必要がある。
-```
+```console
 $ sudo apt-get update && sudo apt-get upgrade
 $ sudo apt-get -y install git curl g++ make zlib1g-dev libssl-dev libreadline-dev libyaml-dev libxml2-dev libxslt-dev sqlite3 libsqlite3-dev nodejs
 ```
 
 ## rbenv のインストール
-```
+```console
 $ git clone https://github.com/sstephenson/rbenv.git .rbenv
 $ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
 $ echo 'eval "$(rbenv init -)"' >> ~/.bashrc
@@ -23,41 +23,41 @@ $ exec $SHELL
 ```
 
 ## ruby-build のインストール
-```
+```console
 $ git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
 ```
 
 ## ruby のインストール
 ### Rubyの最新バージョンっていくつか確認します。
-```
+```console
 $ rbenv install -list
 $ rbenv install 2.5.1
 $ rbenv global 2.5.1
 ```
 ### rbenvバージョンを確認します。
-```
+```console
 $ rbenv version
 2.5.1 (set by /home/vagrant/.rbenv/version)
 ```
 ### rubyのパスを確認します。
-```
+```console
 $ which ruby
 /home/vagrant/.rbenv/shims/ruby
 ```
 ### rubyのバージョンを確認します。
-```
+```console
 $ ruby -v
 ruby 2.5.1p57 (2018-03-29 revision 63029) [x86_64-linux]
 ```
 
 ## Bundler のインストール
-```
+```console
 $ gem install bundler --no-document
 Successfully installed bundler-2.0.1
 1 gem installed
 ```
 ## 作業用Directory作成
-```
+```console
 $ mkdir rails-study
 $ cd rails-study
 $ bundle init
@@ -72,7 +72,7 @@ Writing new Gemfile to /path/to/project_name/Gemfile
 
 ## Ruby on Railsのインストール
 
-```
+```console
 # rails insatll
 $ bundle install --path vendor/bundle
 
@@ -96,7 +96,7 @@ vagrant@ubuntu-xenial:~/rails-study$
 ```
 
 ### rails 実行
-```
+```console
 # defaultで、
 $ rails server
 => Booting Puma
@@ -124,7 +124,7 @@ SqliteのGemのVersionが合わなくエラー発生するので、Gemfileを修
 + gem 'sqlite3', '~> 1.3.6'
 ```
 
-```
+```console
 # もう一度
 $ bundle install
 # rails server run
