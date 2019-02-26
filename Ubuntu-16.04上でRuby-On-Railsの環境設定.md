@@ -56,9 +56,27 @@ $ gem install bundler --no-document
 Successfully installed bundler-2.0.1
 1 gem installed
 ```
+## 作業用Directory作成
+```
+$ mkdir rails-study
+$ cd rails-study
+$ bundle init
+Writing new Gemfile to /path/to/project_name/Gemfile
+```
+
+## Gemfile 修正
+```diff
+- gem "rails"
++ gem 'rails', '~> 5.2.1'
+```
 
 ## Ruby on Railsのインストール
+
 ```
+# rails insatll
+$ bundle install --path vendor/bundle
+
+# rails project new
 $ bundle exec rails new . -B --skip-turbolinks --skip-test
        exist
       create  README.md
