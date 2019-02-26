@@ -127,7 +127,7 @@ SqliteのGemのVersionが合わなくエラー発生するので、Gemfileを修
 + gem 'sqlite3', '~> 1.3.6'
 ```
 
-```console
+```bash
 # もう一度
 $ bundle install
 # rails server run
