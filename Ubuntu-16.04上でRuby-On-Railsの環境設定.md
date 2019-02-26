@@ -146,6 +146,7 @@ Cannot render console from 192.168.33.1! Allowed networks: 127.0.0.1, ::1, 127.0
 Processing by Rails::WelcomeController#index as HTML
 ```
 ブラウザで確認しましょう
-Mac : [確認](http://192.168.33.10:8080/)
-Windows(Ubuntu) : [確認](http://localhost:3000/)
+- Mac : [確認](http://192.168.33.10:8080/)
+- Windows(Ubuntu) : [確認](http://localhost:3000/)
+↓vagrantから実行の場合
 ![rails server run](https://user-images.githubusercontent.com/18433640/53342927-7edc9e80-3952-11e9-95f6-7a87c692e847.png)
