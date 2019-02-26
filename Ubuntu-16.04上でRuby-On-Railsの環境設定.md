@@ -115,6 +115,9 @@ Exiting
 
 # vagrantの設定でポートを8080を設定したので
 $ rails server -b 0.0.0.0 -p 8080
+
+# Windows(ubuntu)の場合は defaultで
+$ bundle exec rails server
 ```
 ブラウザで確認しましょう
 [確認](http://192.168.33.10:8080/)
@@ -129,8 +132,6 @@ SqliteのGemのVersionが合わなくエラー発生するので、Gemfileを修
 $ bundle install
 # rails server run
 $ rails server -b 0.0.0.0 -p 8080
-# Windows(ubuntu)の場合は　
-# bundle exec rails server
 => Booting Puma
 => Rails 5.2.2 application starting in development
 => Run `rails server -h` for more startup options
