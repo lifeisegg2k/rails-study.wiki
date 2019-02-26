@@ -1,5 +1,5 @@
 ## Ubuntuのパッケージの最新化
-```
+```console
 $ sudo apt-get update
 ```
 インストール可能なパッケージの「一覧」を更新する。
