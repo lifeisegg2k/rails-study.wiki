@@ -27,5 +27,11 @@
 
 サーバーレスには、可用性と耐障害性機能が組み込まれています。これらの機能は、アプリケーションを実行しているサービスがデフォルトで提供するため、設計する必要はありません。
 
-### Reference
-[目的別、サーバーレスアーキテクチャの教科書！これのときはこう！【アーキテクチャ20連発】](https://dev.classmethod.jp/cloud/lean-serverless-architecture-pettern/)
+### 利用可能なサービス
+* REST API
+* ユーザー認証・認可
+* Single Page Application (SPA)
+* AB テスト
+* モバイルバックエンド
+> Reference :[目的別、サーバーレスアーキテクチャの教科書！これのときはこう！【アーキテクチャ20連発】](https://dev.classmethod.jp/cloud/lean-serverless-architecture-pettern/)
+
