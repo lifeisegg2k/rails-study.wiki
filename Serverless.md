@@ -35,3 +35,19 @@
 * モバイルバックエンド
 > Reference :[目的別、サーバーレスアーキテクチャの教科書！これのときはこう！【アーキテクチャ20連発】](https://dev.classmethod.jp/cloud/lean-serverless-architecture-pettern/)
 
+
+
+https://www.freecodecamp.org/news/up-b3db1ca930ee/
+https://opensource.com/article/18/11/open-source-serverless-platforms
+https://dev.to/vladusenko48/serverless-pain-1j67
+https://thenewstack.io/serverless-analytics-metrics-collection-and-visibility/
+https://mikhail.io/2018/08/serverless-cold-start-war/
+https://speakerdeck.com/mpandit/serverless-architectures-on-aws-in-practice-oscon-2018?slide=27
+https://blog.cloudflare.com/serverless-performance-with-cpu-bound-tasks/?h
+https://hackernoon.com/serverless-observability-part-1-new-challenges-to-old-practices-95de1b94d379
+https://serverless.com/blog/serverless-aurora-future-of-data/
+https://serverless-stack.com/#download-pdf
+
+
+
+
