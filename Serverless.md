@@ -15,8 +15,22 @@
 > Reference : [AWS Serverless](https://aws.amazon.com/jp/serverless/?nc1=h_ls)
 
 ## サーバーレスについて
+サーバーレスコンピューティング（またはサーバーレス）は、クラウドプロバイダー（AWS、AzureやGoogle Cloud）がリソースを動的に割り当てて、コードを実行する実行モデルです。このコードは、一般的にhttpリクエスト、データベースのイベントは、キューサービス、警告の監視、ファイルのアップロード、スケジュールされたイベント（cronジョブ）など、さまざまなイベントによってトリガすることができるステートレスコンテナ内で実行されます。クラウドに送信されるコードが実行さプロバイダは、一般的に、関数型です。したがって、サーバーレスは時々「サービス機能」または「FaaS」と呼ばれます。主なクラウドプロバイダのFaaS製品は次のとおりです。
 
-サーバーレスはクラウドのネイティブアーキテクチャで、運用上の多くの責任を AWS にシフトさせることができるため、俊敏性とイノベーションを強化できます。サーバーレスのおかげで、アプリケーションとサービスを構築、実行する際に、サーバーに関して悩むことはなくなります。サーバーまたはクラスターのプロビジョニング、パッチ適用、オペレーティングシステムのメンテナンス、キャパシティーのプロビジョニングといったインフラストラクチャ管理のタスクが不要になります。ほぼすべてのタイプのアプリケーションやバックエンドサービス向けに構築でき、高可用性を実現しながら、アプリケーションの実行やスケーリングに必要な作業のすべてをユーザーに代わって行います。
+* AWS：[AWS Lambda](https://aws.amazon.com/lambda/)
+* Microsoft Azure：[Azure Functions](https://azure.microsoft.com/en-us/services/functions/)
+* Google Cloud：[Cloud Functions](https://cloud.google.com/functions/)
+
+### マイクロサービス
+サーバーレス環境に移行する際に直面した最大の変化は、アプリケーションを機能としてアーキテクチャが必要ということです。マイクロサービスベースのアーキテクチャを採用する必要があります。単一の機能の中で、単一のアプリケーション内でアプリケーション全体を実行し、ルーティングを直接処理することによって、問題を解決することができます。
+
+### ステートレス(stateless)関数
+関数は、一般的に安全な（ほぼ）ステートレスコンテナ内で実行されます。毎回新しいコンテナ内の関数が呼び出されると、効果的に想定する必要があります。
+
+### コールドスタート(Cold Starts)
+イベントに応答するために、要求に応じて提供されているコンテナ内で関数が実行されるため、これと関連の待機時間があります。これコールドスタートと呼びます。関数の実行が完了した後、コンテナが、しばらくの間維持されることがあります。この時間の間に、他のイベントがトリガされると、はるかに迅速に対応し、一般的にウォームスタートと呼ばれます。
+
+コールドスタート期間は、特定のクラウドプロバイダーの実装に依存します。 AWS Lambdaは数百ミリ秒から数秒の間に、これをすることができます。使用されたランタイム（または言語）、関数のサイズ（パッケージ）と、もちろん、クラウドプロバイダによって異なる場合があります。クラウドプロバイダが待機時間を短縮するために、はるかに上達しながらコールドスタートは、長年に渡って大幅に改善されました。
 
 ## サーバーレスを使う理由
 
@@ -47,17 +61,7 @@
 > Reference :[目的別、サーバーレスアーキテクチャの教科書！これのときはこう！【アーキテクチャ20連発】](https://dev.classmethod.jp/cloud/lean-serverless-architecture-pettern/)
 
 
-
-[1](https://www.freecodecamp.org/news/up-b3db1ca930ee/)
-[2](https://opensource.com/article/18/11/open-source-serverless-platforms)
-[3](https://dev.to/vladusenko48/serverless-pain-1j67)
-[4](https://thenewstack.io/serverless-analytics-metrics-collection-and-visibility/)
-[5](https://mikhail.io/2018/08/serverless-cold-start-war/)
-[6](https://speakerdeck.com/mpandit/serverless-architectures-on-aws-in-practice-oscon-2018?slide=27)
-[7](https://blog.cloudflare.com/serverless-performance-with-cpu-bound-tasks/?h)
-[8](https://hackernoon.com/serverless-observability-part-1-new-challenges-to-old-practices-95de1b94d379)
-[9](https://serverless.com/blog/serverless-aurora-future-of-data/)
-[10](https://serverless-stack.com/#download-pdf)
+[Learn to build full-stack Serverless apps](https://serverless-stack.com/#download-pdf)
 
 
 
