@@ -101,6 +101,26 @@ AWSアカウントが無ければ無料枠のアカウントを作成可能で�
 <img src="https://user-images.githubusercontent.com/18433640/74214772-2678eb00-4ce2-11ea-9603-2f168216ea8d.png" width="230">
 <img src="https://user-images.githubusercontent.com/18433640/74214817-4dcfb800-4ce2-11ea-92ea-496d7086e21a.png" width="200">
 
+## IAM User作成
+1. IAM選択<br>
+    <img width="430" src="https://user-images.githubusercontent.com/18433640/75109215-ae58e080-5664-11ea-8266-479b2edd3046.png">
+1. ユーザー選択<br><br>
+    <img width="287" alt="Screen Shot 2020-02-23 at 17 49 33" src="https://user-images.githubusercontent.com/18433640/75109507-5ec7e400-5667-11ea-8de1-41b5b68ad45c.png"><br>
+1. ユーザーを追加<br>
+    <img width="641" alt="Screen Shot 2020-02-23 at 17 50 31" src="https://user-images.githubusercontent.com/18433640/75109509-61c2d480-5667-11ea-85c2-a7101c898f89.png"><br>
+1. ユーザー名とプラグラムによるアクセスをチェックし、次のステップ<br>
+    <img width="910" alt="Screen Shot 2020-02-23 at 17 51 27" src="https://user-images.githubusercontent.com/18433640/75109516-7737fe80-5667-11ea-97f7-f615e728e3e5.png"><br>
+1. 既存のポリシーを直接アタッチを選択、「AdministratorAccess」を選択し、次のステップ<br>
+    <img width="881" alt="Screen Shot 2020-02-23 at 17 52 13" src="https://user-images.githubusercontent.com/18433640/75109520-7f903980-5667-11ea-8143-3d3ba38b294f.png"><br>
+1. 次のステップ<br>
+    <img width="873" alt="Screen Shot 2020-02-23 at 17 52 38" src="https://user-images.githubusercontent.com/18433640/75109521-81f29380-5667-11ea-9271-43c6ab0b061d.png"><br>
+1. 確認画面で、ユーザーの作成<br>
+    <img width="879" alt="Screen Shot 2020-02-23 at 17 52 57" src="https://user-images.githubusercontent.com/18433640/75109523-8323c080-5667-11ea-9658-7fb2b4975088.png"><br>
+1. 作成された、ユーザー「Admin」のアクセスキーIDとシークレットアクセスキーを別途にコピーして置いて、閉じる<br>
+    <img width="877" alt="Screen Shot 2020-02-23 at 17 53 22" src="https://user-images.githubusercontent.com/18433640/75109524-8454ed80-5667-11ea-9312-6c2ad16ae10f.png"><br>
+1. 作成された、ユーザー一覧<br>
+<img width="942" alt="Screen Shot 2020-02-23 at 17 53 50" src="https://user-images.githubusercontent.com/18433640/75109525-861eb100-5667-11ea-91e1-c9ca6e9b3f33.png"><br>
+
 ## Lamda作成
 1. Lamda選択<br>
     <img src="https://user-images.githubusercontent.com/18433640/74215128-5c6a9f00-4ce3-11ea-8ea2-9c2c7c0a4d04.png" width="430">
