@@ -117,9 +117,37 @@ AWSアカウントが無ければ無料枠のアカウントを作成可能で�
 1. 確認画面で、ユーザーの作成<br>
     <img width="879" alt="Screen Shot 2020-02-23 at 17 52 57" src="https://user-images.githubusercontent.com/18433640/75109523-8323c080-5667-11ea-9658-7fb2b4975088.png"><br>
 1. 作成された、ユーザー「Admin」のアクセスキーIDとシークレットアクセスキーを別途にコピーして置いて、閉じる<br>
-    <img width="877" alt="Screen Shot 2020-02-23 at 17 53 22" src="https://user-images.githubusercontent.com/18433640/75109524-8454ed80-5667-11ea-9312-6c2ad16ae10f.png"><br>
+    <img width="877" alt="Screen Shot 2020-02-23 at 17 53 22" src="https://user-images.githubusercontent.com/18433640/75109825-93896a80-566a-11ea-8791-293fe503f848.png"><br>
 1. 作成された、ユーザー一覧<br>
 <img width="942" alt="Screen Shot 2020-02-23 at 17 53 50" src="https://user-images.githubusercontent.com/18433640/75109525-861eb100-5667-11ea-91e1-c9ca6e9b3f33.png"><br>
+
+## AWS コマンドラインインターフェイス設置
+AWS コマンドラインインターフェース (CLI) は、AWS サービスを管理するための統合ツールです。ダウンロードおよび設定用の単一のツールのみを使用して、コマンドラインから複数の AWS サービスを制御し、スクリプトを使用してこれらを自動化することができます。
+[AWS Cli インストールガイド](https://docs.aws.amazon.com/ja_jp/streams/latest/dev/kinesis-tutorial-cli-installation.html)を見ながら、自分の環境に合った方法でインストールする
+
+設置後、AWS CLI の設定を行う。
+`aws configure`を実行して、先コビーして置いたキーをあわせて入力する
+```shell
+$ aws configure
+AWS Access Key ID : A****************
+AWS Secret Access Key : 8Y******************************E
+Default region name [None]:
+Default output format [None]:
+```
+
+## DynamoDB 作成
+1. データベースからDynamoDBを選択<br>
+    <img width="774" alt="Screen Shot 2020-02-23 at 18 38 49" src="https://user-images.githubusercontent.com/18433640/75110080-d77d6f00-566c-11ea-9a84-dd5be21213b8.png">
+1. テーブル作成を選択<br>
+    <img width="907" alt="Screen Shot 2020-02-23 at 18 39 30" src="https://user-images.githubusercontent.com/18433640/75110086-ec5a0280-566c-11ea-9c4b-6864d73f56a1.png">
+1. テーブル名に「notes」プライマリキーに「userId」ソートキー選択して、「noteId」入力<br>
+    <img width="633" alt="Screen Shot 2020-02-23 at 18 42 43" src="https://user-images.githubusercontent.com/18433640/75110105-1c090a80-566d-11ea-8e48-5335ecc2cd69.png"><br>
+1. テーブル設定で、「デフォルト設定」を使用の選択を外すて、読み込み/書き込みキャパシティーモードで、「オンデマンド」選択<br>
+    <img width="699" alt="Screen Shot 2020-02-23 at 18 43 25" src="https://user-images.githubusercontent.com/18433640/75110109-2c20ea00-566d-11ea-956f-5f8bf87f8422.png"><br>
+1. 保管時の暗号化を「デフォルト」を選択して、作成<br>
+    <img width="603" alt="Screen Shot 2020-02-23 at 18 43 58" src="https://user-images.githubusercontent.com/18433640/75110119-45299b00-566d-11ea-853f-1be4177f2136.png"><br>
+1. DynamoDBのテーブル作成が完了<br>
+    <img width="894" alt="Screen Shot 2020-02-23 at 18 46 01" src="https://user-images.githubusercontent.com/18433640/75110131-6094a600-566d-11ea-878c-0b15baeb6f3d.png"><br>
 
 ## Lamda作成
 1. Lamda選択<br>
