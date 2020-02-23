@@ -60,8 +60,9 @@
 * モバイルバックエンド
 > Reference :[目的別、サーバーレスアーキテクチャの教科書！これのときはこう！【アーキテクチャ20連発】](https://dev.classmethod.jp/cloud/lean-serverless-architecture-pettern/)
 
+### サーバーレスアプリの構築
+[Learn to build full-stack Serverless apps](https://serverless-stack.com/#download-pdf)を参考にサーバーレスアプリの構築してみましょう！
 
-[Learn to build full-stack Serverless apps](https://serverless-stack.com/#download-pdf)
 
 
 
