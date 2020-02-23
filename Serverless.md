@@ -112,12 +112,8 @@ Lambda関数をパッケージ化して、AWSに送信する必要がありま�
 1. <br>
     <img src="https://user-images.githubusercontent.com/18433640/74216893-22040080-4ce9-11ea-91ad-061017315573.png" width="430">
 
-<img src="" width="430">
-<img src="" width="430">
-<img src="" width="430">
-<img src="" width="430">
-<img src="" width="430">
-## サポート言語
+## 詳しいチュートリアルをやってみましょう
+[チュートリアル](https://aws.amazon.com/jp/blogs/compute/announcing-ruby-support-for-aws-lambda/)をやってみましょう
 
 
 
