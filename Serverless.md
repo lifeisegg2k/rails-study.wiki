@@ -90,7 +90,9 @@ Lambda関数をパッケージ化して、AWSに送信する必要がありま�
 
 ### サーバーレスアプリの構築
 > Reference : [Learn to build full-stack Serverless apps](https://serverless-stack.com/#download-pdf)を参考にサーバーレスアプリの構築してみましょう！
+
 > PDF : [Learn to build full-stack Serverless apps](https://anomaly.s3.amazonaws.com/ServerlessStack/ServerlessStack-v4.0.pdf)
+
 ## Lambda作成
 1. AWS マネジメントコンソールから「Lambda」選択<br>
     <img src="https://user-images.githubusercontent.com/18433640/74215128-5c6a9f00-4ce3-11ea-8ea2-9c2c7c0a4d04.png" width="430">
